@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 
 type VisualState = {
@@ -17,114 +17,37 @@ type VisualState = {
 };
 
 const HERO_START: VisualState = {
-  scale: 1.05,
+  scale: 1.035,
   x: 0,
   y: 0,
   rotate: 0,
-  rotateY: -8,
-  rotateX: 4,
-  brightness: 1,
-  saturate: 1.05,
-  glow: 0.55,
+  rotateY: -1.5,
+  rotateX: 0.75,
+  brightness: 0.94,
+  saturate: 1.02,
+  glow: 0.42,
 };
 
 const HERO_END: VisualState = {
-  scale: 1.24,
-  x: 16,
-  y: -52,
-  rotate: 2.5,
-  rotateY: 8,
-  rotateX: -5,
-  brightness: 1.14,
-  saturate: 1.28,
-  glow: 0.88,
+  scale: 1.09,
+  x: 8,
+  y: -24,
+  rotate: 0.35,
+  rotateY: 1.5,
+  rotateX: -0.75,
+  brightness: 1.02,
+  saturate: 1.12,
+  glow: 0.62,
 };
-
-function ParticleField({ active }: { active: boolean }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const frameRef = useRef(0);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || prefersReducedMotion()) return;
-
-    const ctx = canvas.getContext("2d", { alpha: true });
-    if (!ctx) return;
-
-    const size = { w: 1, h: 1 };
-
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      size.w = rect.width;
-      size.h = rect.height;
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    type Particle = { x: number; y: number; vx: number; vy: number; life: number; maxLife: number; hue: number; size: number };
-    const particles: Particle[] = [];
-
-    const spawn = () => {
-      if (particles.length > 40) return;
-      particles.push({
-        x: size.w * (0.3 + Math.random() * 0.4),
-        y: size.h * (0.2 + Math.random() * 0.3),
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: 0.2 + Math.random() * 0.5,
-        life: 0,
-        maxLife: 80 + Math.random() * 70,
-        hue: Math.random() > 0.45 ? 195 : 270,
-        size: 0.8 + Math.random() * 1.6,
-      });
-    };
-
-    let time = 0;
-    const render = () => {
-      ctx.clearRect(0, 0, size.w, size.h);
-      if (active && time % 4 === 0) spawn();
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.life++;
-        p.x += p.vx;
-        p.y += p.vy;
-        const t = p.life / p.maxLife;
-        const alpha = t < 0.15 ? t / 0.15 : t > 0.75 ? (1 - t) / 0.25 : 1;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${p.hue}, 90%, 68%, ${alpha * 0.5})`;
-        ctx.fill();
-        if (p.life >= p.maxLife) particles.splice(i, 1);
-      }
-
-      time++;
-      frameRef.current = requestAnimationFrame(render);
-    };
-
-    frameRef.current = requestAnimationFrame(render);
-    return () => {
-      window.removeEventListener("resize", resize);
-      cancelAnimationFrame(frameRef.current);
-    };
-  }, [active]);
-
-  return <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 z-[3] mix-blend-screen" aria-hidden />;
-}
 
 export function HeroScrollVisual() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const imageWrapRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
-  const scanRef = useRef<HTMLDivElement>(null);
   const state = useRef<VisualState>({ ...HERO_START });
   const scroll = useRef({ progress: 0 });
   const mouse = useRef({ x: 0, y: 0 });
   const smooth = useRef({ ...HERO_START });
-  const [active, setActive] = useState(true);
   const reduced = prefersReducedMotion();
 
   useEffect(() => {
@@ -164,20 +87,6 @@ export function HeroScrollVisual() {
     });
     if (progressTween.scrollTrigger) instances.push(progressTween.scrollTrigger);
 
-    if (scanRef.current) {
-      const scanTween = gsap.to(scanRef.current, {
-        y: "120%",
-        ease: "none",
-        scrollTrigger: {
-          trigger: hero,
-          start: "top top",
-          end: "bottom top",
-          scrub: 2,
-        },
-      });
-      if (scanTween.scrollTrigger) instances.push(scanTween.scrollTrigger);
-    }
-
     if (wrapRef.current) {
       gsap.from(wrapRef.current, {
         opacity: 0,
@@ -211,14 +120,14 @@ export function HeroScrollVisual() {
       s.glow += (target.glow - s.glow) * lerp;
 
       const { x: mx, y: my } = mouse.current;
-      const parallaxX = mx * 10;
-      const parallaxY = my * 8;
+      const parallaxX = mx * 5;
+      const parallaxY = my * 4;
 
       if (imageWrapRef.current) {
         imageWrapRef.current.style.transform = [
           "perspective(1200px)",
-          `rotateX(${s.rotateX + my * 2}deg)`,
-          `rotateY(${s.rotateY + mx * 2}deg)`,
+          `rotateX(${s.rotateX + my * 0.6}deg)`,
+          `rotateY(${s.rotateY + mx * 0.8}deg)`,
           `rotate(${s.rotate}deg)`,
           `scale(${s.scale})`,
           `translate3d(${s.x + parallaxX}px, ${s.y + parallaxY}px, 0)`,
@@ -248,21 +157,18 @@ export function HeroScrollVisual() {
     };
     window.addEventListener("mousemove", handleMove, { passive: true });
 
-    const el = wrapRef.current;
-    const io = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), { threshold: 0.05 });
-    if (el) io.observe(el);
-
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", handleMove);
-      io.disconnect();
     };
   }, [reduced]);
 
   if (reduced) {
     return (
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-[1] hidden w-[min(44vw,520px)] lg:block" aria-hidden>
-        <Image src="/hero-neural.jpg" alt="" fill priority className="object-cover object-center opacity-80" sizes="44vw" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-[1] hidden w-[58vw] lg:block" aria-hidden>
+        <Image src="/hero-neural.jpg" alt="" fill priority className="object-cover object-[center_42%] opacity-80" sizes="58vw" />
+        <div className="absolute inset-y-0 left-0 w-[48%] bg-gradient-to-r from-black via-black/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80" />
       </div>
     );
   }
@@ -270,12 +176,8 @@ export function HeroScrollVisual() {
   return (
     <div
       ref={wrapRef}
-      className="pointer-events-none absolute inset-y-0 right-0 z-[1] hidden w-[min(44vw,520px)] lg:block"
+      className="pointer-events-none absolute inset-y-0 right-0 z-[1] hidden w-[58vw] overflow-hidden lg:block"
       aria-hidden
-      style={{
-        WebkitMaskImage: "linear-gradient(to left, black 58%, transparent 100%)",
-        maskImage: "linear-gradient(to left, black 58%, transparent 100%)",
-      }}
     >
       <div className="relative h-full w-full overflow-hidden">
         <div
@@ -291,40 +193,40 @@ export function HeroScrollVisual() {
         <div className="absolute inset-0 z-[2] flex items-center justify-center">
           <div
             ref={imageWrapRef}
-            className="relative h-[90%] w-[90%] will-change-transform"
+            className="relative h-[106%] w-[106%] will-change-transform"
             style={{
-              transform: "perspective(1200px) rotateY(-8deg) scale(1.05)",
-              filter: "brightness(1) saturate(1.05)",
+              transform: "perspective(1200px) rotateY(-1.5deg) scale(1.035)",
+              filter: "brightness(0.94) saturate(1.02)",
             }}
           >
-            <div className="relative h-full w-full overflow-hidden rounded-2xl">
+            <div className="relative h-full w-full overflow-hidden">
               <Image
                 src="/hero-neural.jpg"
                 alt=""
                 fill
                 priority
-                className="object-cover object-[center_42%]"
-                sizes="(max-width: 1024px) 0vw, 44vw"
+                className="hero-neural-breathe object-cover object-[center_42%]"
+                sizes="(max-width: 1024px) 0vw, 58vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
-              <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-black/40" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/35" />
               <div
-                className="absolute inset-0 opacity-[0.35] mix-blend-overlay"
+                className="absolute inset-0 opacity-[0.18] mix-blend-overlay"
                 style={{
                   backgroundImage:
                     "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(103,232,249,0.04) 2px, rgba(103,232,249,0.04) 4px)",
                 }}
               />
-              <div
-                ref={scanRef}
-                className="absolute -top-full left-0 right-0 h-1/3 bg-gradient-to-b from-transparent via-cyan-300/10 to-transparent"
-              />
             </div>
           </div>
         </div>
 
-        <ParticleField active={active} />
-        <div className="absolute inset-y-0 left-0 z-[4] w-28 bg-gradient-to-r from-black/90 to-transparent" />
+        <div className="absolute inset-y-0 left-0 z-[4] w-[52%] bg-gradient-to-r from-black via-black/75 to-transparent" />
+        <div className="absolute inset-x-0 top-0 z-[4] h-36 bg-gradient-to-b from-black/75 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 z-[4] h-52 bg-gradient-to-t from-black via-black/55 to-transparent" />
+        <div
+          className="absolute inset-0 z-[4]"
+          style={{ boxShadow: "inset 0 0 140px 30px rgba(0,0,0,0.5)" }}
+        />
       </div>
     </div>
   );

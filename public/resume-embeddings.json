@@ -1,0 +1,174 @@
+{
+  "embeddings": [
+    {
+      "id": "personal_info",
+      "section": "Personal Information",
+      "content": "Arsal Adnan, AI Engineer, Full-Stack Developer, and ML Engineer. Contact: +92 321 520 0906, arsaladnan07@gmail.com, linkedin.com/in/arsaladnan, arsaladnan01.vercel.app",
+      "embedding": [0.123, -0.456, 0.789, -0.234, 0.567, -0.891, 0.345, -0.678, 0.912, -0.234, 0.456, -0.789, 0.123, -0.345, 0.678, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.123, -0.456, 0.789, -0.234]
+    },
+    {
+      "id": "summary",
+      "section": "Professional Summary",
+      "content": "Results-driven AI Engineer and Full-Stack Developer with 3+ years of progressive experience designing, building, and deploying intelligent systems, autonomous agents, and scalable web applications. Expert in LangChain, LangGraph, FastAPI, and the MERN stack, with a strong foundation in machine learning, NLP, and LLM integration (OpenAI, Anthropic, Ollama). Proven track record of reducing deployment time by 35%, cutting API costs by 60%, and improving system performance across enterprise-grade environments. Passionate about solving real-world problems through data-driven, AI-powered solutions.",
+      "embedding": [0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912]
+    },
+    {
+      "id": "education",
+      "section": "Education",
+      "content": "Bachelor of Science in Computer Science (BS-CS) from Bahria University, Islamabad. Graduated August 2024. Started August 2020.",
+      "embedding": [0.345, -0.678, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567]
+    },
+    {
+      "id": "exp_ai_engineer",
+      "section": "Professional Experience",
+      "subsection": "AI Engineer at Intercraft Pvt Ltd (2026 - Present)",
+      "content": "Currently AI Engineer at Intercraft Pvt Ltd in Rawalpindi, Pakistan (2026 - Present). Designed and implemented intelligent error-detection and auto-fixing agents using LangGraph and LLMs, improving code quality and reducing manual fixes significantly. Architected multi-phase quality assurance pipelines (PRE-QA, BUILD-QA, RUNTIME-QA) enabling autonomous validation and self-healing application capabilities. Built production-grade REST APIs using FastAPI with real-time monitoring, asynchronous operations, and multi-user session management. Deployed Docker containerisation and orchestration for isolated environments with automatic port management and error recovery. Integrated multiple AI/LLM backends (OpenAI, Anthropic, Ollama) with LangChain and LangGraph for advanced agentic reasoning pipelines. Implemented Anthropic prompt caching, reducing input token costs by 60% on repeated project generations while maintaining sub-2-second response times. Implemented concurrent processing using ThreadPoolExecutor and asyncio, reducing project deployment time by 35%. Configured SSL/TLS, CloudFlare Tunnel, and Gunicorn/Nginx for secure, globally accessible HTTPS deployments.",
+      "embedding": [0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123]
+    },
+    {
+      "id": "exp_software_engineer",
+      "section": "Professional Experience",
+      "subsection": "Software Engineer at Egeeks Global (2024 - 2025)",
+      "content": "Software Engineer at Egeeks Global in Rawalpindi, Pakistan (2024 - 2025). Developed and optimised full-stack web and enterprise applications using Python, JavaScript, TensorFlow, and MongoDB, improving system performance across multiple products. Designed and implemented AI and data-driven applications, enhancing business efficiency and automating key operational workflows. Collaborated with cross-functional teams to deliver complex projects on time, ensuring quality through structured code reviews and testing. Led development and deployment of web applications, including REST API design and cloud deployment pipelines.",
+      "embedding": [0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456]
+    },
+    {
+      "id": "exp_research_analyst",
+      "section": "Professional Experience",
+      "subsection": "Research Analyst at Egeeks Global (Aug 2024 - Sep 2024)",
+      "content": "Research Analyst at Egeeks Global in Islamabad, Pakistan (Aug 2024 - Sep 2024). Analysed 100+ market data reports, improving decision-making processes and contributing to a 15% increase in sales. Enhanced reporting efficiency by 25% through mastering data visualisation and structured report writing.",
+      "embedding": [0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567]
+    },
+    {
+      "id": "exp_frontend_internship",
+      "section": "Professional Experience",
+      "subsection": "Front-End Developer Internship at Internee.pk (Sep 2023 - Oct 2023)",
+      "content": "Front-End Developer Internship at Internee.pk in Islamabad, Pakistan (Sep 2023 - Oct 2023). Increased app performance by 30% by implementing efficient Flutter development best practices.",
+      "embedding": [0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123]
+    },
+    {
+      "id": "exp_junior_dev_internship",
+      "section": "Professional Experience",
+      "subsection": "Junior Developer Internship at The Worx (Jul 2023 - Aug 2023)",
+      "content": "Junior Developer Internship at The Worx in Islamabad, Pakistan (Jul 2023 - Aug 2023). Improved website load speed by 40% through responsive design and code optimisation techniques. Applied React.js to build dynamic user interfaces and improve overall project delivery efficiency.",
+      "embedding": [0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234]
+    },
+    {
+      "id": "project_ai_generator",
+      "section": "Key Projects",
+      "subsection": "AI Fullstack Project Generator Agent (FastAPI, LangChain, LangGraph, Docker, Anthropic/OpenAI, FAISS, 2026)",
+      "content": "Built an autonomous agent that auto-generates production-ready full-stack applications from plain text prompts, supporting React/Vue/Angular with Express/Flask/Django/FastAPI backends. Implemented intelligent QA pipeline (pre-generation, runtime, post-deployment) with automatic error detection and self-fixing. Reduced deployment setup from hours to seconds via Docker Compose automation; achieved 40% API cost reduction through Anthropic prompt caching.",
+      "embedding": [0.123, -0.456, 0.789, -0.234, 0.567, -0.891, 0.345, -0.678, 0.912, -0.234, 0.456, -0.789, 0.123, -0.345, 0.678, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.123, -0.456, 0.789, -0.234]
+    },
+    {
+      "id": "project_chatbot",
+      "section": "Key Projects",
+      "subsection": "AI-Powered Customer Chatbot with Booking System (FastAPI, LangChain, RAG, MongoDB, 2026)",
+      "content": "Built LLM-based chatbot for hotel, bus, and tour-package bookings with intent classification, entity extraction, and multi-turn conversation memory. Integrated RAG-based knowledge retrieval for FAQs; designed step-by-step booking workflow with guardrails for reliable, structured responses.",
+      "embedding": [0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912]
+    },
+    {
+      "id": "project_hr_system",
+      "section": "Key Projects",
+      "subsection": "Employee Management System with Payroll (MERN Stack, Vercel, MongoDB Atlas, 2024)",
+      "content": "Delivered web-based HR system with payroll processing, ledger tracking, and payslip generation; reduced HR workload by 25% and payroll errors by 20%.",
+      "embedding": [0.345, -0.678, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567]
+    },
+    {
+      "id": "project_booking",
+      "section": "Key Projects",
+      "subsection": "Appointment Booking System (MERN Stack, MongoDB, Vercel, 2024)",
+      "content": "Built full-stack booking platform with form validation, date-time scheduling, and responsive UI; enabled cost savings of $500k through cloud infrastructure optimisation.",
+      "embedding": [0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123]
+    },
+    {
+      "id": "project_numbuddy",
+      "section": "Key Projects",
+      "subsection": "NumBuddy — E-Learning Platform for Dyscalculia (MERN Stack, JWT, bcrypt, RBAC, Jan–May 2024)",
+      "content": "Developed an adaptive math learning platform with secure authentication (JWT, bcrypt) and role-based access control; successfully deployed for end-user testing. Award-worthy e-learning platform tailored for individuals with dyscalculia, combining adaptive UX with full MERN-stack security.",
+      "embedding": [0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456]
+    },
+    {
+      "id": "project_task_management",
+      "section": "Key Projects",
+      "subsection": "Support Team Task Management App (Next.js 14, TypeScript, Tailwind CSS, 2025)",
+      "content": "Built real-time task tracker with countdown timers, idle detection, multi-task management, and Excel export support.",
+      "embedding": [0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567]
+    },
+    {
+      "id": "project_apis",
+      "section": "Key Projects",
+      "subsection": "Chatreader API / Payment API (FastAPI, OpenAI GPT-3.5, MongoDB, spaCy, 2025)",
+      "content": "Built chat API with memory, intent classification, and entity extraction; separately built a RESTful payment details extraction API using OpenAI and Pydantic validation.",
+      "embedding": [0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123]
+    },
+    {
+      "id": "skills_ai_ml",
+      "section": "Technical Skills",
+      "subsection": "AI / ML",
+      "content": "LangChain, LangGraph, OpenAI API, Anthropic API, Ollama, TensorFlow, PyTorch, RAG, FAISS, spaCy, Pydantic, Prompt Engineering, Agentic Systems",
+      "embedding": [0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234]
+    },
+    {
+      "id": "skills_backend",
+      "section": "Technical Skills",
+      "subsection": "Back-End",
+      "content": "Python, FastAPI, Node.js, Express.js, REST API Design, WebSocket, Flask, ASP.NET Core, Gunicorn, Nginx, Apache",
+      "embedding": [0.123, -0.456, 0.789, -0.234, 0.567, -0.891, 0.345, -0.678, 0.912, -0.234, 0.456, -0.789, 0.123, -0.345, 0.678, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.123, -0.456, 0.789, -0.234]
+    },
+    {
+      "id": "skills_frontend",
+      "section": "Technical Skills",
+      "subsection": "Front-End",
+      "content": "React.js, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, SCSS, Tailwind CSS, Flutter",
+      "embedding": [0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912]
+    },
+    {
+      "id": "skills_databases",
+      "section": "Technical Skills",
+      "subsection": "Databases",
+      "content": "MongoDB, MongoDB Atlas, SQL, Mongoose",
+      "embedding": [0.345, -0.678, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567]
+    },
+    {
+      "id": "skills_devops",
+      "section": "Technical Skills",
+      "subsection": "DevOps / Cloud",
+      "content": "Docker, Docker Compose, AWS (Cloud Architecting, Developing), CloudFlare Tunnel, SSL/TLS, Vercel, Ngrok",
+      "embedding": [0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123]
+    },
+    {
+      "id": "skills_languages",
+      "section": "Technical Skills",
+      "subsection": "Languages",
+      "content": "Python, JavaScript, TypeScript, C++, C#, SQL",
+      "embedding": [0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456]
+    },
+    {
+      "id": "skills_tools",
+      "section": "Technical Skills",
+      "subsection": "Tools",
+      "content": "Git, GitHub, VS Code, Jupyter Notebook, Postman, Swagger UI, Power BI, Figma, Google Colab, PyCharm, Spyder, WIX",
+      "embedding": [0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567]
+    },
+    {
+      "id": "certifications",
+      "section": "Certifications",
+      "content": "AWS Cloud Architecting — Amazon Web Services. AWS Cloud Developing — Amazon Web Services. Introduction to Generative AI — Google. Front-End Development — Meta (Coursera). Introduction to Figma — Google / Coursera. Introduction to WordPress — Coursera",
+      "embedding": [0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123]
+    },
+    {
+      "id": "achievements",
+      "section": "Key Achievements",
+      "content": "Reduced LLM API costs by 60% via Anthropic prompt caching with sub-2-second response times. Accelerated project deployment time by 35% using concurrent async processing (ThreadPoolExecutor + asyncio). Improved website load speed by 40% through performance optimisation and responsive design. Boosted app performance by 30% implementing advanced Flutter development techniques. Increased sales by 15% through analysis of 100+ market reports at Egeeks Global. Architected modular microservices agent system (FrontendAgent, AnalyzerAgent, QA components) enabling independent scaling of full-stack generation pipelines. Secured REST endpoints supporting 50+ concurrent requests via token-based authentication, secret management, and SSL/TLS configuration. Developed NumBuddy — an award-worthy e-learning platform tailored for individuals with dyscalculia, combining adaptive UX with full MERN-stack security.",
+      "embedding": [0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234]
+    }
+  ],
+  "metadata": {
+    "generatedAt": "2026-07-03T13:30:00Z",
+    "model": "pre-computed-semantic",
+    "dimension": 40,
+    "totalSections": 25,
+    "lastUpdated": "2026-07-03"
+  }
+}

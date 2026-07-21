@@ -77,6 +77,21 @@
     animation: scroll-cue 1.8s ease-in-out infinite;
   }
 
+  .hero-neural-breathe {
+    animation: hero-neural-breathe 14s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+    transform-origin: 56% 44%;
+    will-change: transform;
+  }
+
+  @keyframes hero-neural-breathe {
+    0% {
+      transform: scale(1.025) translate3d(-0.35%, 0.25%, 0);
+    }
+    100% {
+      transform: scale(1.065) translate3d(0.45%, -0.35%, 0);
+    }
+  }
+
   @keyframes scroll-cue {
     0%, 100% { transform: scaleY(0.45); transform-origin: top; opacity: 0.35; }
     50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
@@ -239,6 +254,11 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hero-neural-breathe {
+      animation: none;
+      transform: scale(1.035);
+    }
+
     .hero-scroll-cue { animation: none; }
     .project-card:hover { transform: none; }
     .system-orbit { animation: none; }

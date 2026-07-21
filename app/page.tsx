@@ -16,12 +16,14 @@ import { SectionTransition } from "@/components/section-transition";
 import { SectionBridge } from "@/components/section-bridge";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SystemVisualSection } from "@/components/landing/system-visual-section";
+import { ChatWidget } from "@/components/chat-widget";
 
 export default function Home() {
   return (
     <main className="relative min-h-screen overflow-x-hidden">
       <ScrollProgress />
       <PortfolioVisual />
+      <ChatWidget />
 
       <div className="relative z-10">
         <Navigation />
