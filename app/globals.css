@@ -348,20 +348,24 @@
   
   .marquee {
     animation: marquee 30s linear infinite;
+    width: max-content;
+    will-change: transform;
   }
   
   .marquee-reverse {
     animation: marquee-reverse 25s linear infinite;
+    width: max-content;
+    will-change: transform;
   }
 
   @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
   }
   
   @keyframes marquee-reverse {
-    0% { transform: translateX(-50%); }
-    100% { transform: translateX(0); }
+    0% { transform: translate3d(-50%, 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
   }
   
   .line-reveal {
@@ -451,9 +455,11 @@
       animation: none;
       background-position: 50% 50%;
     }
-    .marquee,
+    .marquee {
+      animation: marquee 30s linear infinite;
+    }
     .marquee-reverse {
-      animation: none;
+      animation: marquee-reverse 25s linear infinite;
     }
   }
 

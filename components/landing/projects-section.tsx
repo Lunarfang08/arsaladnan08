@@ -102,6 +102,12 @@ const projects = [
     url: "https://clovapp.vercel.app",
     tags: ["React Native", "Node.js", "Firebase", "TailwindCSS"],
   },
+  {
+    title: "Voca Voice Translator",
+    description: "Voice-to-voice translation app for quickly translating spoken conversations across languages.",
+    url: "https://voca-voice-translator.vercel.app/",
+    tags: ["Voice Translation", "Speech Recognition", "Text-to-Speech"],
+  },
 ];
 
 export function ProjectsSection() {
