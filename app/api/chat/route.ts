@@ -145,7 +145,7 @@ Please answer the user's question based on the resume context provided. Be conci
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.GROQ_MODEL || "llama-3.1-8b-instant",
+        model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
         messages: [{ role: "user", content: userMessage }],
         max_tokens: 1024,
         temperature: 0.7,
