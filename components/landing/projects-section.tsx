@@ -7,9 +7,21 @@ import { ArrowUpRight } from "lucide-react";
 
 const projects = [
   {
+    title: "DocGreet — AI Clinic Booking",
+    description: "Conversational, multi-tenant clinic booking assistant that only offers real doctor slots from live Postgres schedules. Patients book in chat; clinic admins manage doctors and hours; superadmins provision clinics.",
+    url: "https://chatbot-frontend-pwzz.onrender.com/",
+    tags: ["Next.js", "LangChain", "FastAPI", "PostgreSQL", "Socket.io"],
+  },
+  {
+    title: "PlanetOCR — Intelligent Document Processing",
+    description: "AI-powered OCR and IDP platform combining multiple OCR/VLM engines for classification, field extraction, and structured JSON. An AI advisor recommends the right engine and tier, with live document testing and REST APIs.",
+    url: "https://dev.planetocr.ai/",
+    tags: ["OCR", "IDP", "VLM", "REST API"],
+  },
+  {
     title: "AI Fullstack Project Generator Agent",
     description: "Autonomous agent that generates production-ready full-stack applications from text prompts. Supports React/Vue/Angular with Express/Flask/Django/FastAPI backends. 40% API cost reduction via Anthropic prompt caching.",
-    url: "#",
+    url: "https://frontend-mu-self-95.vercel.app/",
     tags: ["FastAPI", "LangChain", "LangGraph", "Docker", "Anthropic", "FAISS"],
   },
   {
@@ -71,12 +83,6 @@ const projects = [
     description: "AI-powered project estimation tool that analyzes project requirements and provides accurate time and cost predictions for better planning.",
     url: "https://project-estimator-alpha.vercel.app/",
     tags: ["React", "OpenAI", "Next.js", "TailwindCSS"],
-  },
-  {
-    title: "Frontend Portfolio Projects",
-    description: "Showcase of modern frontend applications built with React and Next.js demonstrating responsive design and advanced UI/UX patterns.",
-    url: "https://frontend-mu-self-95.vercel.app",
-    tags: ["React", "Next.js", "TypeScript", "TailwindCSS"],
   },
   {
     title: "D-Care System",
@@ -144,32 +150,29 @@ export function ProjectsSection() {
       },
     });
 
-    gsap.set(".project-card", {
-      opacity: 0,
-      y: 36,
-      scale: 0.97,
-    });
-
     ScrollTrigger.batch(".project-card", {
       interval: 0.06,
       start: "top 90%",
       onEnter: (batch) => {
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.75,
-          stagger: 0.07,
-          ease: "power3.out",
-          overwrite: true,
-        });
+        gsap.fromTo(
+          batch,
+          { opacity: 0.4, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.05,
+            ease: "power3.out",
+            overwrite: true,
+          }
+        );
       },
       once: true,
     });
   }, { scope: sectionRef });
 
   return (
-    <section id="projects" ref={sectionRef} className="relative scroll-mt-24 py-20 lg:py-32 px-6 lg:px-12 bg-background overflow-hidden">
+    <section id="projects" ref={sectionRef} className="below-fold relative scroll-mt-24 py-20 lg:py-32 px-6 lg:px-12 bg-background overflow-hidden">
       <div className="max-w-[1400px] mx-auto">
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <div

@@ -96,10 +96,10 @@ export function Navigation() {
   useGSAP(() => {
     if (prefersReducedMotion()) return;
     gsap.from(headerRef.current, {
-      y: -20,
+      y: -12,
       opacity: 0,
-      duration: 0.9,
-      delay: 1.2,
+      duration: 0.5,
+      delay: 0.12,
       ease: "power3.out",
     });
   });

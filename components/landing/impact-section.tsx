@@ -58,7 +58,7 @@ export function ImpactSection() {
   );
 
   return (
-    <section id="impact" ref={sectionRef} className="relative py-20 lg:py-28 px-6 lg:px-12">
+    <section id="impact" ref={sectionRef} className="below-fold relative py-20 lg:py-28 px-6 lg:px-12">
       <div className="max-w-[1400px] mx-auto">
         <div className="impact-header mb-12 lg:mb-16">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-foreground/60 mb-6">

@@ -44,14 +44,14 @@ export function ChatWidget() {
           type="button"
           aria-label="Close chat overlay"
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-[70] bg-black/45 backdrop-blur-[2px] md:bg-black/20"
+          className="fixed inset-0 z-[70] bg-black/45 md:bg-black/20"
         />
       )}
 
       <section
         aria-label="Ask about Arsal"
         aria-hidden={!isOpen}
-        className={`fixed inset-x-4 bottom-24 z-[80] flex h-[min(620px,calc(100dvh-8rem))] flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#090b12]/95 shadow-[0_28px_100px_rgba(0,0,0,0.65)] backdrop-blur-2xl transition-all duration-300 md:inset-x-auto md:right-6 md:w-[410px] ${
+        className={`fixed inset-x-4 bottom-24 z-[80] flex h-[min(620px,calc(100dvh-8rem))] flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#090b12]/95 shadow-[0_28px_100px_rgba(0,0,0,0.65)] transition-all duration-300 md:inset-x-auto md:right-6 md:w-[410px] ${
           isOpen
             ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
             : "pointer-events-none translate-y-5 scale-95 opacity-0"

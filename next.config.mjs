@@ -4,8 +4,11 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
   },
-}
+  compiler: {
+    removeConsole: process.env.NODE_ENV === "production",
+  },
+};
 
-export default nextConfig
+export default nextConfig;

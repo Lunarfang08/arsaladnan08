@@ -54,6 +54,20 @@
       "embedding": [0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234, 0.891, -0.678, 0.345, -0.912, 0.234, -0.567, 0.891, -0.123, 0.456, -0.789, 0.234, -0.567, 0.678, -0.345, 0.912, -0.123, 0.789, -0.456, 0.567, -0.234]
     },
     {
+      "id": "project_docgreet",
+      "section": "Key Projects",
+      "subsection": "DocGreet — AI Chatbot Appointment Booking System (Next.js, Express, FastAPI, LangChain, PostgreSQL, Socket.io, 2026)",
+      "content": "Built DocGreet, a full-stack multi-tenant medical/clinic appointment booking platform live at https://chatbot-frontend-pwzz.onrender.com/. Patients book through a natural-language AI assistant; clinic admins manage doctors and weekly schedules; a platform superadmin provisions clinics and owners. The LangChain tool-calling agent reads and writes live Postgres — it does not invent clinics, slots, or bookings. Stack: Next.js frontend, Node/Express API with Socket.io, FastAPI AI service, PostgreSQL. Tools include list_clinics, list_doctors, check_availability, book_appointment, and cancel_appointment.",
+      "embedding": [0.102, -0.431, 0.764, -0.218, 0.549, -0.873, 0.331, -0.692, 0.887, -0.201, 0.478, -0.751, 0.142, -0.329, 0.661, -0.894, 0.251, -0.548, 0.872, -0.109, 0.439, -0.762, 0.248, -0.551, 0.691, -0.328, 0.904, -0.118, 0.773, -0.441, 0.552, -0.219, 0.884, -0.661, 0.338, -0.891, 0.147, -0.442, 0.773, -0.228]
+    },
+    {
+      "id": "project_planetocr",
+      "section": "Key Projects",
+      "subsection": "PlanetOCR — AI-Powered Intelligent Document Processing (IDP) Platform (OCR, VLM, REST API, 2026)",
+      "content": "Built PlanetOCR, a full-stack AI-powered OCR and Intelligent Document Processing platform live at https://dev.planetocr.ai/. Combines multiple OCR/VLM engines for automated document understanding, extraction, classification, and structured data processing. Includes an AI advisor that recommends the most suitable OCR engine and processing tier based on document requirements, with live document testing and REST API integration. Features: multi-engine OCR architecture, IDP pipeline for classification and field extraction with structured JSON output, custom schemas and dynamic field mapping, and a scalable architecture for enterprise document-processing workflows.",
+      "embedding": [0.218, -0.549, 0.873, -0.107, 0.461, -0.772, 0.249, -0.548, 0.661, -0.328, 0.904, -0.118, 0.773, -0.441, 0.552, -0.219, 0.884, -0.661, 0.338, -0.891, 0.218, -0.549, 0.873, -0.107, 0.461, -0.772, 0.249, -0.548, 0.661, -0.328, 0.904, -0.118, 0.773, -0.441, 0.552, -0.219, 0.884, -0.661, 0.338, -0.891]
+    },
+    {
       "id": "project_ai_generator",
       "section": "Key Projects",
       "subsection": "AI Fullstack Project Generator Agent (FastAPI, LangChain, LangGraph, Docker, Anthropic/OpenAI, FAISS, 2026)",
@@ -168,7 +182,7 @@
     "generatedAt": "2026-07-03T13:30:00Z",
     "model": "pre-computed-semantic",
     "dimension": 40,
-    "totalSections": 25,
-    "lastUpdated": "2026-07-03"
+    "totalSections": 26,
+    "lastUpdated": "2026-09-05"
   }
 }

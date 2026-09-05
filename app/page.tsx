@@ -1,28 +1,35 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { Navigation } from "@/components/landing/navigation";
 import { HeroSection } from "@/components/landing/hero-section";
-import { PortfolioVisual } from "@/components/landing/portfolio-visual-loader";
-import { FeaturesSection } from "@/components/landing/features-section";
-import { ProjectsSection } from "@/components/landing/projects-section";
 import { SkillsSection } from "@/components/landing/skills-section";
+import { TechMarqueeSection } from "@/components/landing/tech-marquee-section";
+import { CraftSection } from "@/components/landing/craft-section";
+import { ProjectsSection } from "@/components/landing/projects-section";
+import { FeaturesSection } from "@/components/landing/features-section";
+import { ImpactSection } from "@/components/landing/impact-section";
 import { HowItWorksSection } from "@/components/landing/how-it-works-section";
 import { ExperienceSection } from "@/components/landing/experience-section";
 import { CtaSection } from "@/components/landing/cta-section";
-import { ImpactSection } from "@/components/landing/impact-section";
-import { TechMarqueeSection } from "@/components/landing/tech-marquee-section";
 import { FooterSection } from "@/components/landing/footer-section";
-import { SectionTransition } from "@/components/section-transition";
+import { SystemVisualSection } from "@/components/landing/system-visual-section";
 import { SectionBridge } from "@/components/section-bridge";
 import { ScrollProgress } from "@/components/scroll-progress";
-import { SystemVisualSection } from "@/components/landing/system-visual-section";
-import { ChatWidget } from "@/components/chat-widget";
+
+const ParticlesSection = dynamic(
+  () => import("@/components/landing/particles-section").then((m) => m.ParticlesSection),
+  { ssr: false }
+);
+const ChatWidget = dynamic(
+  () => import("@/components/chat-widget").then((m) => m.ChatWidget),
+  { ssr: false }
+);
 
 export default function Home() {
   return (
     <main className="relative min-h-screen overflow-x-hidden">
       <ScrollProgress />
-      <PortfolioVisual />
       <ChatWidget />
 
       <div className="relative z-10">
@@ -30,43 +37,35 @@ export default function Home() {
         <HeroSection />
 
         <SectionBridge label="Stack" accent="violet" />
-        <SectionTransition variant="scale-in">
-          <SkillsSection />
-        </SectionTransition>
+        <SkillsSection />
 
         <TechMarqueeSection />
 
+        <SectionBridge label="Craft" accent="mixed" />
+        <CraftSection />
+
         <SectionBridge label="Selected Work" accent="mixed" />
-        <SectionTransition variant="perspective-tilt">
-          <ProjectsSection />
-        </SectionTransition>
+        <ProjectsSection />
 
         <SectionBridge label="Expertise" accent="cyan" />
-        <SectionTransition variant="reveal-3d">
-          <FeaturesSection />
-        </SectionTransition>
+        <FeaturesSection />
+
+        <SectionBridge label="Signal" accent="cyan" />
+        <ParticlesSection />
 
         <SectionBridge label="Impact" accent="violet" />
-        <SectionTransition variant="fade-up">
-          <ImpactSection />
-        </SectionTransition>
+        <ImpactSection />
 
         <SystemVisualSection />
 
         <SectionBridge label="Career Path" accent="cyan" />
-        <SectionTransition variant="fade-up">
-          <HowItWorksSection />
-        </SectionTransition>
+        <HowItWorksSection />
 
         <SectionBridge label="Timeline" accent="mixed" />
-        <SectionTransition variant="slide-blur">
-          <ExperienceSection />
-        </SectionTransition>
+        <ExperienceSection />
 
         <SectionBridge label="Connect" accent="violet" />
-        <SectionTransition variant="split-rise">
-          <CtaSection />
-        </SectionTransition>
+        <CtaSection />
 
         <FooterSection />
       </div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { HeroScrollVisual } from "@/components/landing/hero-scroll-visual-loader";
+import { HeroScrollVisual } from "@/components/landing/hero-scroll-visual";
 
 const words = ["build", "architect", "deploy", "innovate"];
 

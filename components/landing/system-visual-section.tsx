@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { BrainCircuit, CloudCog, Code2, Database, Eye, GitBranch, Radio, ShieldCheck } from "lucide-react";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
@@ -38,7 +38,7 @@ function SystemFlowVisual({ phase }: { phase: number }) {
   const meta = phaseMeta[phase];
   const layout = nodeLayouts[phase];
   return (
-    <div className="system-map relative h-full w-full overflow-hidden rounded-[36px] border border-white/[0.09] bg-[#05090e] shadow-[0_40px_120px_-55px_rgba(34,211,238,.35)]" aria-hidden>
+    <div className="system-map relative h-full w-full overflow-hidden rounded-[28px] border border-white/[0.09] bg-[#05090e] shadow-[0_40px_120px_-55px_rgba(34,211,238,.35)]" aria-hidden>
       <div className="absolute inset-0 system-map-grid opacity-50" />
       <div className="system-map-sweep absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-cyan-300/[0.055] to-transparent" />
       <div className="absolute left-5 top-5 z-30 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.2em] text-white/35">
@@ -101,19 +101,39 @@ function SystemFlowVisual({ phase }: { phase: number }) {
 
 export function SystemVisualSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
   const visualRef = useRef<HTMLDivElement>(null);
   const activeChapter = useRef(0);
   const [activePhase, setActivePhase] = useState(0);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const svgs = () => Array.from(section.querySelectorAll("svg")) as SVGSVGElement[];
+    const play = () => svgs().forEach((svg) => svg.unpauseAnimations?.());
+    const pause = () => svgs().forEach((svg) => svg.pauseAnimations?.());
+
+    section.dataset.active = "true";
+    play();
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        section.dataset.active = entry.isIntersecting ? "true" : "false";
+        if (entry.isIntersecting) play();
+        else pause();
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(section);
+    return () => io.disconnect();
+  }, [activePhase]);
 
   useGSAP(() => {
     if (!sectionRef.current) return;
     const panels = gsap.utils.toArray<HTMLElement>(".system-chapter");
 
-    // Markup already hides later chapters. This reinforces that state before paint
-    // and keeps reduced-motion users on a single, readable panel.
-    gsap.set(panels, { autoAlpha: 0, y: 24, pointerEvents: "none" });
-    gsap.set(panels[0], { autoAlpha: 1, y: 0 });
+    gsap.set(panels, { autoAlpha: 0, y: 16, pointerEvents: "none" });
+    gsap.set(panels[0], { autoAlpha: 1, y: 0, pointerEvents: "auto" });
     if (prefersReducedMotion()) return;
 
     const showChapter = (index: number) => {
@@ -123,7 +143,8 @@ export function SystemVisualSection() {
       panels.forEach((panel, panelIndex) => {
         gsap.to(panel, {
           autoAlpha: panelIndex === index ? 1 : 0,
-          y: panelIndex === index ? 0 : panelIndex < index ? -20 : 20,
+          y: panelIndex === index ? 0 : panelIndex < index ? -16 : 16,
+          pointerEvents: panelIndex === index ? "auto" : "none",
           duration: 0.38,
           ease: "power3.out",
           overwrite: true,
@@ -133,26 +154,24 @@ export function SystemVisualSection() {
 
     const controller = ScrollTrigger.create({
       trigger: sectionRef.current,
-      start: "top 70%",
-      end: "bottom 30%",
+      start: "top 65%",
+      end: "bottom 40%",
       onUpdate: (self) => {
         showChapter(Math.min(2, Math.floor(self.progress * 3)));
         gsap.set(".system-section-progress", { scaleX: self.progress });
       },
     });
 
-    const motion = gsap.timeline({
-      scrollTrigger: { trigger: sectionRef.current, start: "top 70%", end: "bottom 30%", scrub: 1 },
-    });
-    motion
-      .fromTo(frameRef.current, { clipPath: "inset(3% 2% round 22px)" }, { clipPath: "inset(0% 0% round 0px)", duration: 0.12, ease: "none" }, 0)
-      .to(visualRef.current, { yPercent: -3, scale: 1.03, duration: 0.33, ease: "power1.inOut" }, 0)
-      .to(visualRef.current, { yPercent: 3, scale: 1.06, duration: 0.34, ease: "power1.inOut" }, 0.33)
-      .to(visualRef.current, { yPercent: 0, scale: 1, duration: 0.33, ease: "power1.inOut" }, 0.67);
-
-    gsap.fromTo(visualRef.current,
-      { autoAlpha: 0, scale: 0.84 },
-      { autoAlpha: 1, scale: 1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: "top 82%" } },
+    gsap.fromTo(
+      visualRef.current,
+      { autoAlpha: 0, y: 24 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: { trigger: sectionRef.current, start: "top 82%", once: true },
+      }
     );
 
     return () => controller.kill();
@@ -162,36 +181,49 @@ export function SystemVisualSection() {
     <section
       id="system-showcase"
       ref={sectionRef}
-      className="relative z-20 h-[118svh] min-h-[760px] bg-[#030508]"
+      data-active="true"
+      className="relative z-20 bg-[#030508] py-20 lg:py-28"
       aria-label="Interactive AI system architecture"
-      onMouseMove={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        event.currentTarget.style.setProperty("--system-pointer-x", `${event.clientX - rect.left}px`);
-        event.currentTarget.style.setProperty("--system-pointer-y", `${event.clientY - rect.top}px`);
-      }}
     >
-      <div className="relative h-full overflow-visible">
-        <div ref={frameRef} className="absolute inset-0 overflow-hidden bg-[#030508]">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(8,145,178,0.11),transparent_27%),radial-gradient(circle_at_62%_46%,rgba(124,58,237,0.08),transparent_34%)]" />
-          <div className="system-pointer-glow absolute inset-0 opacity-70" />
-          <div className="absolute inset-0 system-grid opacity-20" />
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/45 to-transparent" />
-          <div key={phaseMeta[activePhase].word} className="system-ambient-word absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-[clamp(8rem,23vw,24rem)] font-bold tracking-[-0.08em] text-white/[0.018]">
-            {phaseMeta[activePhase].word}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_68%_48%,rgba(8,145,178,0.12),transparent_28%),radial-gradient(circle_at_30%_46%,rgba(124,58,237,0.08),transparent_34%)]" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/45 to-transparent" />
+
+      <div className="relative z-20 mx-auto grid max-w-[1440px] items-center gap-10 px-6 lg:grid-cols-[minmax(280px,0.85fr)_minmax(0,1.35fr)] lg:gap-14 lg:px-12">
+        <div className="flex min-h-[280px] flex-col justify-between gap-8 lg:min-h-[460px]">
+          <div>
+            <div className="mb-8 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.23em] text-white/35">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(103,232,249,0.9)]" />
+              Intelligent systems / scroll to explore
+            </div>
+
+            <div className="relative min-h-[210px] lg:min-h-[260px]">
+              {chapters.map((chapter, index) => (
+                <article
+                  key={chapter.number}
+                  style={{ visibility: index === 0 ? "visible" : "hidden", opacity: index === 0 ? 1 : 0 }}
+                  className="system-chapter absolute inset-0"
+                >
+                  <div className="mb-5 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.23em] text-cyan-200/55">
+                    <span>{chapter.number}</span><span className="h-px w-9 bg-cyan-300/35" />{chapter.eyebrow}
+                  </div>
+                  <h2 className="max-w-[16ch] text-[clamp(2.1rem,3.4vw,3.8rem)] font-display leading-[0.96] tracking-[-0.035em] text-white">{chapter.title}</h2>
+                  <p className="mt-5 max-w-[320px] text-[14px] leading-6 text-white/55">{chapter.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="hidden items-center gap-4 lg:flex">
+            <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25">Explore</span>
+            <div className="h-px flex-1 overflow-hidden bg-white/10">
+              <div className="system-section-progress h-full origin-left scale-x-0 bg-gradient-to-r from-cyan-300/85 to-violet-400/85" />
+            </div>
+            <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25">03 states</span>
           </div>
         </div>
 
-        <div ref={visualRef} className="pointer-events-none absolute left-[58%] top-1/2 z-30 h-[min(72svh,65vw)] w-[min(68vw,110svh)] -translate-x-1/2 -translate-y-1/2 will-change-transform max-lg:left-[60%] max-lg:h-[min(62svh,62vw)] max-lg:w-[min(66vw,96svh)] max-md:left-1/2 max-md:top-[35%] max-md:h-[min(55svh,88vw)] max-md:w-[94vw]">
-          <SystemFlowVisual phase={activePhase} />
-        </div>
-
-        <div className="relative z-20 mx-auto h-full max-w-[1440px] px-6 lg:px-12">
-          <div className="absolute left-6 top-24 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.23em] text-white/35 lg:left-12 lg:top-28">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(103,232,249,0.9)]" />
-            Intelligent systems / scroll to explore
-          </div>
-
-          <div className="absolute right-6 top-24 z-40 hidden items-center gap-2 font-mono text-[8px] uppercase tracking-[0.18em] text-white/25 lg:right-12 lg:top-28 lg:flex">
+        <div ref={visualRef} className="relative h-[min(62svh,620px)] w-full">
+          <div className="absolute right-0 top-[-2.5rem] z-40 hidden items-center gap-2 font-mono text-[8px] uppercase tracking-[0.18em] text-white/25 lg:flex">
             {phaseMeta.map((phase, index) => (
               <span key={phase.word} className={`flex items-center gap-2 transition-colors duration-500 ${activePhase === index ? "text-cyan-200/80" : "text-white/20"}`}>
                 <span className={`h-1.5 w-1.5 rounded-full transition-all duration-500 ${activePhase === index ? "scale-100 bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,.8)]" : "scale-75 bg-white/20"}`} />
@@ -199,26 +231,7 @@ export function SystemVisualSection() {
               </span>
             ))}
           </div>
-
-          {chapters.map((chapter, index) => (
-            <article
-              key={chapter.number}
-              style={{ visibility: index === 0 ? "visible" : "hidden", opacity: index === 0 ? 1 : 0 }}
-              className={`system-chapter absolute top-1/2 w-[min(27vw,350px)] -translate-y-1/2 max-md:bottom-20 max-md:top-auto max-md:w-[calc(100%-3rem)] max-md:max-w-none max-md:translate-y-0 ${index % 2 ? "right-6 text-right lg:right-12 max-md:left-6 max-md:text-left" : "left-6 lg:left-12"}`}
-            >
-              <div className={`mb-5 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.23em] text-cyan-200/55 ${index % 2 ? "justify-end max-md:justify-start" : ""}`}>
-                <span>{chapter.number}</span><span className="h-px w-9 bg-cyan-300/35" />{chapter.eyebrow}
-              </div>
-              <h2 className="text-[clamp(2.35rem,3.55vw,4.2rem)] font-display leading-[0.96] tracking-[-0.035em] text-white">{chapter.title}</h2>
-              <p className={`mt-5 text-[14px] leading-6 text-white/55 ${index % 2 ? "ml-auto max-md:ml-0" : ""} max-w-[290px]`}>{chapter.body}</p>
-            </article>
-          ))}
-
-          <div className="absolute bottom-8 left-6 right-6 flex items-center gap-4 max-md:hidden lg:left-12 lg:right-12">
-            <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25">Explore</span>
-            <div className="h-px flex-1 overflow-hidden bg-white/10"><div className="system-section-progress h-full origin-left scale-x-0 bg-gradient-to-r from-cyan-300/85 to-violet-400/85" /></div>
-            <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/25">03 states</span>
-          </div>
+          <SystemFlowVisual phase={activePhase} />
         </div>
       </div>
     </section>

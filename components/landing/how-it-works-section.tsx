@@ -55,7 +55,7 @@ export function HowItWorksSection() {
     <section
       id="how-it-works"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[oklch(0.09_0.01_260)] py-24 text-white lg:py-32"
+      className="below-fold relative overflow-hidden bg-[oklch(0.09_0.01_260)] py-24 text-white lg:py-32"
     >
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-20">
         <svg className="absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 1200 800">

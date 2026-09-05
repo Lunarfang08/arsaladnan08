@@ -106,7 +106,7 @@ export function ExperienceSection() {
   }, { scope: sectionRef });
 
   return (
-    <section id="experience" ref={sectionRef} className="relative scroll-mt-24 py-20 lg:py-32 px-6 lg:px-12 bg-background overflow-hidden">
+    <section id="experience" ref={sectionRef} className="below-fold relative scroll-mt-24 py-20 lg:py-32 px-6 lg:px-12 bg-background overflow-hidden">
       <div className="max-w-[1400px] mx-auto">
         {/* Background */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">

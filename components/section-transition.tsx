@@ -41,10 +41,9 @@ const VARIANTS: Record<
     ease: "power3.out",
   },
   "slide-blur": {
-    x: -64,
+    y: 36,
     opacity: 0,
-    filter: "blur(12px)",
-    duration: 1.05,
+    duration: 0.7,
     ease: "power3.out",
   },
   "scale-in": {
@@ -125,7 +124,7 @@ export function SectionTransition({
   );
 
   return (
-    <div ref={sectionRef} id={id} className={className} style={{ transformStyle: "preserve-3d" }}>
+    <div ref={sectionRef} id={id} className={className}>
       {children}
     </div>
   );

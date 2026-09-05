@@ -67,7 +67,7 @@ function ParticleVisualization() {
     };
     canvas.addEventListener("mousemove", handleMouseMove, { passive: true });
 
-    const COUNT = 32;
+    const COUNT = 16;
     const particles = Array.from({ length: COUNT }, (_, i) => {
       const seed = i * 1.618;
       return {
@@ -130,8 +130,6 @@ function ParticleVisualization() {
       { threshold: 0.05 }
     );
     io.observe(canvas);
-
-    frameRef.current = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener("resize", resize);
@@ -221,7 +219,7 @@ export function FeaturesSection() {
     <section
       id="features"
       ref={sectionRef}
-      className="relative scroll-mt-24 py-24 lg:py-32 overflow-hidden"
+      className="below-fold relative scroll-mt-24 py-24 lg:py-32 overflow-hidden"
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}

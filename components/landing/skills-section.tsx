@@ -38,29 +38,30 @@ export function SkillsSection() {
   useGSAP(() => {
     if (prefersReducedMotion()) return;
 
-    gsap.set(".skill-card", { opacity: 0, y: 32 });
-
     ScrollTrigger.batch(".skill-card", {
       interval: 0.08,
       start: "top 88%",
       once: true,
       onEnter: (batch) => {
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: "power3.out",
-          overwrite: true,
-        });
+        gsap.fromTo(
+          batch,
+          { opacity: 0.35, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: "power3.out",
+            overwrite: true,
+          }
+        );
       },
     });
 
-    gsap.from(".skills-header", {
+      gsap.from(".skills-header", {
       opacity: 0,
-      x: -40,
-      filter: "blur(8px)",
-      duration: 1,
+      x: -28,
+      duration: 0.7,
       ease: "power3.out",
       scrollTrigger: {
         trigger: ".skills-header",
@@ -68,7 +69,6 @@ export function SkillsSection() {
         toggleActions: "play none none none",
         once: true,
       },
-      onComplete: () => gsap.set(".skills-header", { clearProps: "filter" }),
     });
 
     gsap.from(".skills-title", {
