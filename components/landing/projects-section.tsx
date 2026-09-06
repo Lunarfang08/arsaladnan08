@@ -19,6 +19,12 @@ const projects = [
     tags: ["OCR", "IDP", "VLM", "REST API"],
   },
   {
+    title: "Letteryn — AI Job Applier",
+    description: "Private career studio that helps you look hired before you apply — sharper stories, tailored applications, and interview-ready presence with an AI-assisted job search workflow.",
+    url: "https://aijobapplier.vercel.app/",
+    tags: ["Next.js", "AI", "Career", "Vercel"],
+  },
+  {
     title: "AI Fullstack Project Generator Agent",
     description: "Autonomous agent that generates production-ready full-stack applications from text prompts. Supports React/Vue/Angular with Express/Flask/Django/FastAPI backends. 40% API cost reduction via Anthropic prompt caching.",
     url: "https://frontend-mu-self-95.vercel.app/",
