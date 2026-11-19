@@ -140,7 +140,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={heroRef}
-      className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black"
+      className="relative min-h-svh flex flex-col justify-center items-start overflow-hidden bg-black"
     >
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-br from-black via-slate-950 to-black" />
@@ -150,10 +150,10 @@ export function HeroSection() {
 
       <HeroScrollVisual />
 
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 pb-12 pt-32 sm:py-32 lg:py-40">
         <div className="lg:max-w-[52%]">
           <div ref={eyebrowRef} className="mb-8">
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-white/60">
+            <span className="inline-flex items-center gap-2 text-xs sm:gap-3 sm:text-sm font-mono text-white/60">
               <span className="w-8 h-px bg-white/30" />
               AI Engineer | Full-Stack Developer
             </span>
@@ -162,7 +162,7 @@ export function HeroSection() {
           <div className="mb-12">
             <h1
               ref={headlineRef}
-              className="text-left text-[clamp(2rem,6vw,7rem)] font-display leading-[0.92] tracking-tight text-white"
+              className="text-left text-[clamp(1.5rem,6vw,7rem)] font-display leading-[0.92] tracking-tight text-white"
             >
               <span className="headline-line block whitespace-nowrap">
                 I{" "}
@@ -180,8 +180,8 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div ref={statsRef} className="absolute bottom-12 left-0 right-0 z-10 px-6 lg:px-12">
-        <div className="max-w-[1400px] mx-auto flex items-start gap-10 lg:gap-20">
+      <div ref={statsRef} className="relative w-full z-10 px-6 pb-12 sm:absolute sm:bottom-12 sm:left-0 sm:right-0 sm:pb-0 lg:px-12">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-3 gap-4 sm:flex sm:items-start sm:gap-10 lg:gap-20">
           <div className="flex flex-col gap-2">
             <span className="stat-value text-3xl lg:text-4xl font-display text-white" data-value="3" data-suffix="+">
               3+

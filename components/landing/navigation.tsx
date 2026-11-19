@@ -16,8 +16,28 @@ const navLinks = [
 export function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
-  const navRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDialogElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const menu = menuRef.current;
+    if (!menu || !isMobileMenuOpen) return;
+    menu.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsMobileMenuOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      menu.close();
+      document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", closeOnDesktop);
+      menuButtonRef.current?.focus();
+    };
+  }, [isMobileMenuOpen]);
 
   // Step 8a: smooth bg/blur transition via GSAP ScrollTrigger (not useState)
   useGSAP(() => {
@@ -142,7 +162,7 @@ export function Navigation() {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-12">
+          <div className="hidden md:flex items-center gap-5 lg:gap-12">
             {navLinks.map((link) => {
               const sectionId = link.href.replace("#", "");
               const isActive = activeSection === sectionId;
@@ -192,21 +212,14 @@ export function Navigation() {
             >
               LinkedIn
             </a>
-            <Button
-              size="sm"
-              className={`rounded-full transition-all duration-500 ${
-                isScrolled
-                  ? "bg-foreground hover:bg-foreground/90 text-background px-4 h-8 text-xs"
-                  : "bg-white hover:bg-white/90 text-black px-6"
-              }`}
-              onClick={() => window.open("https://arsaladnan01.vercel.app", "_blank")}
-            >
-              Resume
-            </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
+            ref={menuButtonRef}
+            type="button"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className={`md:hidden p-2 transition-colors duration-500 ${
               isScrolled || isMobileMenuOpen ? "text-foreground" : "text-white"
@@ -219,13 +232,20 @@ export function Navigation() {
       </nav>
 
       {/* Mobile Menu Overlay */}
-      <div
-        className={`md:hidden fixed inset-0 bg-background z-40 transition-all duration-500 ${
-          isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
+      <dialog
+        ref={menuRef}
+        id="mobile-navigation"
+        aria-label="Navigation menu"
+        onCancel={() => setIsMobileMenuOpen(false)}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-background p-0 text-foreground backdrop:bg-black/80"
+        data-lenis-prevent
       >
-        <div className="flex flex-col h-full px-8 pt-28 pb-8">
-          <div className="flex-1 flex flex-col justify-center gap-8">
+        <div className="flex h-20 items-center justify-between border-b border-foreground/10 px-6">
+          <span className="font-display text-xl">ARSAL <span className="font-mono text-xs text-muted-foreground">DEV</span></span>
+          <button type="button" onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-full border border-foreground/15"><X className="h-5 w-5" /></button>
+        </div>
+        <div className="flex min-h-[calc(100dvh-5rem)] flex-col px-6 py-6">
+          <div className="flex flex-1 flex-col justify-center gap-5 py-6">
             {navLinks.map((link, i) => {
               const sectionId = link.href.replace("#", "");
               const isActive = activeSection === sectionId;
@@ -238,7 +258,7 @@ export function Navigation() {
                     setActiveSection(sectionId);
                     setIsMobileMenuOpen(false);
                   }}
-                  className={`text-5xl font-display transition-all duration-500 ${
+                  className={`text-[clamp(1.75rem,7vw,3rem)] font-display transition-all duration-500 ${
                     isActive ? "text-primary" : "text-foreground hover:text-muted-foreground"
                   } ${
                     isMobileMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -252,7 +272,7 @@ export function Navigation() {
           </div>
 
           <div
-            className={`flex gap-4 pt-8 border-t border-foreground/10 transition-all duration-500 ${
+            className={`flex flex-wrap gap-3 pt-6 border-t border-foreground/10 transition-all duration-500 ${
               isMobileMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
             style={{ transitionDelay: isMobileMenuOpen ? "300ms" : "0ms" }}
@@ -278,7 +298,7 @@ export function Navigation() {
             </Button>
           </div>
         </div>
-      </div>
+      </dialog>
     </header>
   );
 }

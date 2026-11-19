@@ -5,9 +5,9 @@ import { Bot, MessageCircle, Send, Trash2, X } from "lucide-react";
 import { useChat } from "@/hooks/use-chat";
 
 const suggestions = [
-  "What are Arsal's main technical skills?",
+  "Would Arsal be a good fit for my AI project?",
   "Tell me about his AI projects",
-  "What is his current role?",
+  "How can I contact Arsal and get his CV?",
 ];
 
 export function ChatWidget() {
@@ -33,7 +33,6 @@ export function ChatWidget() {
 
   const closeAndClear = () => {
     setIsOpen(false);
-    clearMessages();
     setInputValue("");
   };
 
@@ -51,6 +50,7 @@ export function ChatWidget() {
       <section
         aria-label="Ask about Arsal"
         aria-hidden={!isOpen}
+        inert={!isOpen}
         className={`fixed inset-x-4 bottom-24 z-[80] flex h-[min(620px,calc(100dvh-8rem))] flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#090b12]/95 shadow-[0_28px_100px_rgba(0,0,0,0.65)] transition-all duration-300 md:inset-x-auto md:right-6 md:w-[410px] ${
           isOpen
             ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
@@ -67,7 +67,7 @@ export function ChatWidget() {
               </div>
               <div className="min-w-0">
                 <h2 className="truncate text-sm font-semibold tracking-wide text-white">
-                  Ask About Arsal
+                  Arsal’s Assistant
                 </h2>
               </div>
             </div>
@@ -76,6 +76,7 @@ export function ChatWidget() {
                 <button
                   type="button"
                   onClick={clearMessages}
+                  disabled={isLoading}
                   className="rounded-full p-2 text-white/45 transition hover:bg-white/10 hover:text-white"
                   aria-label="Clear conversation"
                 >
@@ -86,7 +87,7 @@ export function ChatWidget() {
                 type="button"
                 onClick={closeAndClear}
                 className="rounded-full p-2 text-white/55 transition hover:bg-white/10 hover:text-white"
-                aria-label="Close and clear chat"
+                aria-label="Close chat"
               >
                 <X className="size-5" />
               </button>
@@ -154,6 +155,12 @@ export function ChatWidget() {
               <div ref={messagesEndRef} />
             </>
           )}
+        </div>
+
+        <div className="flex flex-wrap gap-3 border-t border-white/10 px-4 py-3 text-sm text-cyan-200">
+          <a href="/ARSAL_RESUME.pdf" download="Arsal-Adnan-CV.pdf" className="hover:underline">Download CV</a>
+          <a href="mailto:arsaladnan07@gmail.com" className="hover:underline">Email Arsal</a>
+          <a href="https://github.com/Lunarfang08/" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
         </div>
 
         <form

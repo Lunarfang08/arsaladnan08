@@ -16,6 +16,7 @@ import { FooterSection } from "@/components/landing/footer-section";
 import { SystemVisualSection } from "@/components/landing/system-visual-section";
 import { SectionBridge } from "@/components/section-bridge";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { ResumeSection } from "@/components/landing/resume-section";
 
 const ParticlesSection = dynamic(
   () => import("@/components/landing/particles-section").then((m) => m.ParticlesSection),
@@ -63,6 +64,7 @@ export default function Home() {
 
         <SectionBridge label="Timeline" accent="mixed" />
         <ExperienceSection />
+        <ResumeSection />
 
         <SectionBridge label="Connect" accent="violet" />
         <CtaSection />

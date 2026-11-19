@@ -41,7 +41,7 @@ export function useChat() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             query: trimmedQuery,
-            conversationHistory: messages.slice(-4).map(({ role, content }) => ({
+            conversationHistory: messages.filter((message) => !message.id.startsWith("error-")).slice(-12).map(({ role, content }) => ({
               role,
               content,
             })),
@@ -76,7 +76,7 @@ export function useChat() {
           {
             id: `error-${Date.now()}`,
             role: "assistant",
-            content: `Sorry, I encountered an error: ${message}. Please try again.`,
+            content: message,
             timestamp: Date.now(),
           },
         ]);
